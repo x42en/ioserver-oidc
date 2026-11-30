@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-11-30
+
+Requires `@circle-rd/auth-ai` 0.7.0.
+
+### Changed
+
+- **auth-ai 0.7.0** — the dependency range is raised to `^0.7.0`. The
+  re-exported `Organization` carries `public`, and `OrganizationsClient`
+  exposes `listTeams`, `update` and `joinPublic`.
+
 ## [0.6.0] — 2026-11-25
 
 Follows auth-service's application-scoped resources: an application sees and
@@ -357,7 +367,8 @@ callers of the resource helpers; see the
 - Full TypeScript declarations and ESM-only distribution.
 - GitHub Actions workflow for automated npm publishing on version tags.
 
-[Unreleased]: https://github.com/x42en/ioserver-oidc/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/x42en/ioserver-oidc/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/x42en/ioserver-oidc/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/x42en/ioserver-oidc/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/x42en/ioserver-oidc/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/x42en/ioserver-oidc/compare/v0.3.2...v0.4.0

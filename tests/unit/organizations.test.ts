@@ -15,6 +15,18 @@ const ORGANIZATION = {
   logo: null,
   role: "owner",
   team: true,
+  public: false,
+  createdAt: "2026-11-23T00:00:00.000Z",
+};
+
+const TEAM = {
+  id: "org_1a2b-3c4d",
+  name: "Open Lab",
+  slug: "open-lab",
+  logo: null,
+  public: true,
+  member: false,
+  role: null,
   createdAt: "2026-11-23T00:00:00.000Z",
 };
 
@@ -97,6 +109,36 @@ describe("createOrganizationsClient()", () => {
       "https://auth.example.com/api/user/organizations/org_1a2b-3c4d/leave",
     );
     expect(leaveInit?.method).toBe("POST");
+  });
+
+  it("discovers, joins and publishes public teams", async () => {
+    fetchMock
+      .mockResolvedValueOnce(json({ teams: [TEAM], total: 1 }))
+      .mockResolvedValueOnce(json({ organization: ORGANIZATION }, 201))
+      .mockResolvedValueOnce(
+        json({ organization: { ...ORGANIZATION, public: true } }),
+      );
+
+    const page = await client().listTeams({
+      member: false,
+      query: "open",
+      limit: 10,
+    });
+    await client().joinPublic(TEAM.id);
+    const updated = await client().update(ORGANIZATION.id, { public: true });
+
+    expect(page.total).toBe(1);
+    expect(updated.public).toBe(true);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
+      "https://auth.example.com/api/user/organizations/discover?query=open&member=false&limit=10",
+    );
+    expect(String(fetchMock.mock.calls[1]?.[0])).toBe(
+      "https://auth.example.com/api/user/organizations/org_1a2b-3c4d/join",
+    );
+    expect(fetchMock.mock.calls[2]?.[1]?.method).toBe("PATCH");
+    expect(JSON.parse(String(fetchMock.mock.calls[2]?.[1]?.body))).toEqual({
+      public: true,
+    });
   });
 
   it("creates and revokes an invitation token", async () => {
