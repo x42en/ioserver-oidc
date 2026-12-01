@@ -203,8 +203,8 @@ importers:
   .:
     dependencies:
       '@circle-rd/auth-ai':
-        specifier: ^0.7.0
-        version: 0.7.0(fastify@5.12.8)
+        specifier: ^0.7.1
+        version: 0.7.1(fastify@5.12.8)
       jose:
         specifier: ^6.2.15
         version: 6.2.15
@@ -278,8 +278,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@circle-rd/auth-ai@0.7.0':
-    resolution: {integrity: sha512-8jMrh0un5Qgnc1WE/G/5SafoUA6AB//4aTy1JVKEmnBlkeG5WHCwmN2jw43vdy94G9Khc/9VNRvBCrZvzo0egw==}
+  '@circle-rd/auth-ai@0.7.1':
+    resolution: {integrity: sha512-CRQF5tj0qjkDVq2WRiPfZ/4Ycpsnf+svFj8l76xCE5ZcgBCK2y4mErAa+beAFN8CyLNpNpxOO1QKjrsYKn44qQ==}
     engines: {node: '>=22'}
     peerDependencies:
       fastify: ^5.12.8
@@ -1482,7 +1482,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@circle-rd/auth-ai@0.7.0(fastify@5.12.8)':
+  '@circle-rd/auth-ai@0.7.1(fastify@5.12.8)':
     dependencies:
       jose: 6.2.15
       openid-client: 6.8.9
