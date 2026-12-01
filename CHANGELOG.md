@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **auth-ai 0.7.1** — the dependency range is raised to `^0.7.1`. The re-exported
+  `OrganizationsClient` exposes `delete(organizationId)`, which deletes a team and every grant
+  naming it for a platform administrator, a superadmin or the team owner.
+
 ## [0.7.0] — 2026-11-30
 
 Requires `@circle-rd/auth-ai` 0.7.0.
